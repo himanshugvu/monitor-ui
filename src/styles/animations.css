@@ -1,0 +1,333 @@
+/* Professional Animation Library */
+
+/* Loading Animations */
+@keyframes spin {
+  0% { 
+    transform: rotate(0deg); 
+  }
+  100% { 
+    transform: rotate(360deg); 
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.5; 
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -6px, 0);
+  }
+  70% {
+    transform: translate3d(0, -3px, 0);
+  }
+  90% {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+/* Status Indicator Animations */
+@keyframes statusPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes healthyGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(5, 150, 105, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(5, 150, 105, 0.6);
+  }
+}
+
+@keyframes errorGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(220, 38, 38, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
+  }
+}
+
+@keyframes warningGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(217, 119, 6, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(217, 119, 6, 0.6);
+  }
+}
+
+/* Data Update Animations */
+@keyframes slideInUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Number Counter Animation */
+@keyframes countUp {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Progress Bar Animation */
+@keyframes progressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: var(--progress-width);
+  }
+}
+
+/* Shimmer Effect for Loading */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+/* Heartbeat for Critical Status */
+@keyframes heartbeat {
+  0%, 50%, 100% {
+    transform: scale(1);
+  }
+  25%, 75% {
+    transform: scale(1.1);
+  }
+}
+
+/* Breathing Effect for Loading States */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Utility Animation Classes */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+.animate-fade-in {
+  animation: fadeInScale 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.4s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideInDown 0.4s ease-out;
+}
+
+.animate-count-up {
+  animation: countUp 0.5s ease-out;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+/* Status-Specific Animations */
+.status-indicator.up .status-dot {
+  animation: healthyGlow 2s ease-in-out infinite;
+}
+
+.status-indicator.down .status-dot {
+  animation: errorGlow 1s ease-in-out infinite;
+}
+
+.status-indicator.error .status-dot {
+  animation: heartbeat 1s ease-in-out infinite;
+}
+
+.status-indicator.loading .status-dot {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-indicator.warning .status-dot {
+  animation: warningGlow 1.5s ease-in-out infinite;
+}
+
+/* Metric Change Animations */
+.metric-number {
+  transition: all var(--transition-normal);
+}
+
+.metric-number.updated {
+  animation: countUp 0.6s ease-out;
+  color: var(--color-primary);
+}
+
+.metric-number.increased {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.metric-number.decreased {
+  animation: slideInDown 0.5s ease-out;
+}
+
+/* Loading Skeleton Animations */
+.skeleton-line,
+.skeleton-header {
+  background: linear-gradient(90deg, var(--color-gray-200) 0%, var(--color-gray-100) 50%, var(--color-gray-200) 100%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Real-time Update Indicator */
+.realtime-indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.realtime-indicator::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  animation: pulse 2s infinite;
+}
+
+.realtime-indicator.updating::before {
+  background: var(--color-info);
+  animation: spin 1s linear infinite;
+}
+
+.realtime-indicator.error::before {
+  background: var(--color-error);
+  animation: heartbeat 1s infinite;
+}
+
+/* Connection Status Animation */
+.connection-status {
+  position: relative;
+}
+
+.connection-status::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success);
+  border: 2px solid var(--bg-primary);
+  animation: statusPulse 2s infinite;
+}
+
+.connection-status.disconnected::after {
+  background: var(--color-error);
+  animation: heartbeat 1s infinite;
+}
+
+.connection-status.connecting::after {
+  background: var(--color-warning);
+  animation: pulse 1s infinite;
+}
+
+/* Performance Optimizations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
+
+/* Dark Theme Adjustments for Animations */
+[data-theme="dark"] .skeleton-line,
+[data-theme="dark"] .skeleton-header {
+  background: linear-gradient(90deg, var(--color-gray-700) 0%, var(--color-gray-600) 50%, var(--color-gray-700) 100%);
+  background-size: 200px 100%;
+}
+
+[data-theme="dark"] .status-indicator.up .status-dot {
+  animation: none; /* Disable glow in dark mode for performance */
+}
+
+[data-theme="dark"] .status-indicator.down .status-dot {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}

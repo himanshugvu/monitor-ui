@@ -1,4 +1,5 @@
 import React from 'react';
+import ThemeToggle from './ThemeToggle';
 import './Header.css';
 
 interface HeaderProps {
@@ -6,9 +7,16 @@ interface HeaderProps {
   subtitle?: string;
   actions?: React.ReactNode;
   breadcrumb?: React.ReactNode;
+  showThemeToggle?: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ title, subtitle, actions, breadcrumb }) => {
+const Header: React.FC<HeaderProps> = ({ 
+  title, 
+  subtitle, 
+  actions, 
+  breadcrumb, 
+  showThemeToggle = true 
+}) => {
   return (
     <header className="page-header">
       <div className="container-fluid">
@@ -25,11 +33,14 @@ const Header: React.FC<HeaderProps> = ({ title, subtitle, actions, breadcrumb })
             </div>
           </div>
           
-          {actions && (
-            <div className="header-actions">
-              {actions}
-            </div>
-          )}
+          <div className="header-actions">
+            {actions}
+            {showThemeToggle && (
+              <div className="header-theme-toggle">
+                <ThemeToggle className="compact" />
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </header>

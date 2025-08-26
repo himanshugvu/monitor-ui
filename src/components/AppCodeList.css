@@ -1,0 +1,93 @@
+/* App Code List Styles */
+
+.app-code-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.app-code-primary {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  background: var(--color-gray-100);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  max-width: fit-content;
+}
+
+.app-name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-name-primary {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.app-code-secondary {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+.app-code-row {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.app-code-row:hover {
+  background-color: var(--color-gray-50);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-code-row.status-up:hover {
+  background-color: rgba(34, 197, 94, 0.05);
+  border-left: 3px solid var(--color-success);
+}
+
+.app-code-row.status-down:hover {
+  background-color: rgba(239, 68, 68, 0.05);
+  border-left: 3px solid var(--color-error);
+}
+
+.app-code-row.status-partial:hover {
+  background-color: rgba(251, 191, 36, 0.05);
+  border-left: 3px solid var(--color-warning);
+}
+
+.app-code-row.status-loading:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+  border-left: 3px solid var(--color-info);
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .app-code-primary {
+  background: var(--color-gray-700);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .app-code-row:hover {
+  background-color: var(--color-gray-800);
+}
+
+[data-theme="dark"] .app-code-row.status-up:hover {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+[data-theme="dark"] .app-code-row.status-down:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="dark"] .app-code-row.status-partial:hover {
+  background-color: rgba(251, 191, 36, 0.1);
+}
+
+[data-theme="dark"] .app-code-row.status-loading:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+}

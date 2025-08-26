@@ -19,6 +19,8 @@ interface TableProps {
   sortOrder?: 'asc' | 'desc';
   onSort?: (key: string) => void;
   className?: string;
+  rowClassName?: (row: any) => string;
+  emptyStateMessage?: string;
 }
 
 const Table: React.FC<TableProps> = ({
@@ -29,7 +31,9 @@ const Table: React.FC<TableProps> = ({
   sortBy,
   sortOrder,
   onSort,
-  className = ''
+  className = '',
+  rowClassName,
+  emptyStateMessage = 'No data available'
 }) => {
   const handleSort = (column: Column) => {
     if (!column.sortable || !onSort) return;
@@ -87,7 +91,7 @@ const Table: React.FC<TableProps> = ({
                 <td colSpan={columns.length} className="empty-state">
                   <div className="empty-content">
                     <div className="empty-icon">📊</div>
-                    <p>No data available</p>
+                    <p>{emptyStateMessage}</p>
                   </div>
                 </td>
               </tr>
@@ -95,7 +99,7 @@ const Table: React.FC<TableProps> = ({
               data.map((row, index) => (
                 <tr
                   key={index}
-                  className={onRowClick ? 'clickable' : ''}
+                  className={`${onRowClick ? 'clickable' : ''} ${rowClassName ? rowClassName(row) : ''}`}
                   onClick={() => onRowClick?.(row)}
                 >
                   {columns.map((column) => (

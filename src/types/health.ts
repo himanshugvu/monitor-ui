@@ -27,3 +27,13 @@ export interface AppInfo {
 export interface AppHealthWithInfo extends AppHealth {
   appName?: string;
 }
+
+export interface AppCodeSummary {
+  appCode: string;
+  appName: string;
+  totalInstances: number;
+  healthyInstances: number;
+  failedInstances: number;
+  overallStatus: 'UP' | 'DOWN' | 'PARTIAL' | 'LOADING';
+  instances: AppHealth[];
+}

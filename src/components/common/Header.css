@@ -75,6 +75,14 @@
   flex-shrink: 0;
 }
 
+.header-theme-toggle {
+  display: flex;
+  align-items: center;
+  margin-left: var(--space-sm);
+  padding-left: var(--space-sm);
+  border-left: 1px solid var(--color-gray-200);
+}
+
 /* Action Button Styles */
 .header-btn {
   display: inline-flex;

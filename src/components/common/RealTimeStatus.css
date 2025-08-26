@@ -1,0 +1,166 @@
+/* Real-Time Status Component */
+
+.realtime-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.status-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-dot.connected {
+  background: var(--color-success);
+  animation: statusPulse 2s infinite;
+}
+
+.status-dot.updating {
+  background: var(--color-info);
+}
+
+.status-dot.disconnected {
+  background: var(--color-error);
+  animation: heartbeat 1s infinite;
+}
+
+.updating-spinner {
+  width: 6px;
+  height: 6px;
+  border: 1px solid transparent;
+  border-top: 1px solid var(--text-inverse);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.status-text {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.realtime-status.connected .status-text {
+  color: var(--color-success);
+}
+
+.realtime-status.updating .status-text {
+  color: var(--color-info);
+}
+
+.realtime-status.disconnected .status-text {
+  color: var(--color-error);
+}
+
+.status-details {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  margin-left: 22px; /* Align with status text */
+}
+
+.status-description {
+  color: var(--text-secondary);
+}
+
+.update-interval {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+/* Compact version for smaller spaces */
+.realtime-status.compact {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.realtime-status.compact .status-details {
+  margin-left: 0;
+  flex-direction: row;
+  align-items: center;
+}
+
+.realtime-status.compact .update-interval {
+  display: none; /* Hide in compact mode */
+}
+
+/* Inline version for headers */
+.realtime-status.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--color-gray-50);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-gray-200);
+}
+
+.realtime-status.inline .status-details {
+  margin-left: 0;
+}
+
+.realtime-status.inline .status-description {
+  display: none; /* Hide description in inline mode */
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .realtime-status.inline {
+  background: var(--color-gray-700);
+  border-color: var(--color-gray-600);
+}
+
+/* Animation keyframes are imported from animations.css */
+@keyframes statusPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 50%, 100% {
+    transform: scale(1);
+  }
+  25%, 75% {
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .realtime-status:not(.compact):not(.inline) {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  
+  .realtime-status:not(.compact):not(.inline) .status-details {
+    margin-left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  
+  .realtime-status:not(.compact):not(.inline) .update-interval {
+    display: none;
+  }
+}
